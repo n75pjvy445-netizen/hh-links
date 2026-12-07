@@ -58,6 +58,13 @@ h2{margin:0;font-weight:500;font-size:22px;letter-spacing:-.02em}
 .sub b img{width:30px;height:30px}
 .sub span{font-size:13px;color:var(--muted-dark)}
 .sub-b2c{display:none}
+.sub-b2c span{color:var(--soft)}
+.biz-logo{border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.4)}
+.stores{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.stores a{padding:7px 12px;border-radius:999px;background:var(--beige);color:var(--graphite);font-size:13px;font-weight:500;min-height:32px}
+.stores a:hover{background:#D6D4C8}
+.app-desk{cursor:default}
+.app-desk:hover{transform:none}
 .biz h2{padding:0 6px 12px}
 .biz .card{background:#2B2B2A;color:var(--white);padding:12px 14px}
 .biz .card .ic{background:#3A3A38}
@@ -83,6 +90,7 @@ svg{flex:none}
   .site .t{font-size:19px}
   .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px;align-items:start}
   .sub-b2c{display:flex}
+  .sec .head span{display:none}
   .sec,.biz{margin-top:0;padding:22px 18px 18px;border-radius:28px}
   .sec{background:rgba(255,255,255,.45)}
   .sec .head{padding:0 6px 12px}
@@ -119,7 +127,7 @@ svg{flex:none}
 
   <div class="cols">
   <section class="sec">
-    <div class="sub sub-b2c"><b><img src="assets/hh-logo.png" alt="hh" width="30" height="30">работа</b></div>
+    <div class="sub sub-b2c"><b><img src="assets/hh-logo.png" alt="hh" width="30" height="30">работа</b><span data-i="seekersSub">для соискателей</span></div>
     <div class="head"><h2 data-i="seekers">Ищу работу</h2><span data-i="seekersSub">для соискателей</span></div>
     <div class="list">
       <a class="card" data-goal="ig_b2c" href="https://www.instagram.com/headhunter_uz/?utm_source=flyer&amp;utm_medium=qr&amp;utm_campaign=links_page&amp;utm_content=ig_b2c">
@@ -132,7 +140,7 @@ svg{flex:none}
         <span class="txt"><span class="t">Telegram · hh.uz</span><span class="s" data-i="tgSub">Свежие вакансии каждый день</span></span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5D58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </a>
-      <a class="card" data-goal="app_b2c" href="https://tashkent.hh.uz/mobile?utm_source=flyer&amp;utm_medium=qr&amp;utm_campaign=links_page&amp;utm_content=app_b2c">
+      <a class="card" id="app-b2c" data-goal="app_b2c" href="https://play.google.com/store/apps/details?id=ru.hh.android&amp;referrer=utm_source%3Dflyer%26utm_medium%3Dqr%26utm_campaign%3Dlinks_page%26utm_content%3Dapp_b2c">
         <img src="assets/hh-logo.png" alt="" width="44" height="44" style="flex:none;display:block">
         <span class="txt"><span class="t" data-i="appTitle">Приложение hh работа</span><span class="s">App Store · Google Play</span></span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
@@ -141,7 +149,7 @@ svg{flex:none}
   </section>
 
   <section class="biz">
-    <div class="sub"><b><img src="assets/hh-logo.png" alt="hh" width="30" height="30">бизнес</b><span data-i="employersSub">для работодателей</span></div>
+    <div class="sub"><b><img class="biz-logo" src="assets/hh-business-logo.png" alt="hh" width="30" height="30">бизнес</b><span data-i="employersSub">для работодателей</span></div>
     <h2 data-i="employers">Ищу сотрудников</h2>
     <div class="list">
       <a class="card red" data-goal="site_b2b" href="https://tashkent.hh.uz/employer?utm_source=flyer&amp;utm_medium=qr&amp;utm_campaign=links_page&amp;utm_content=site_b2b">
@@ -165,7 +173,7 @@ svg{flex:none}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9C7BC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
       </a>
       <a class="card light" id="app-b2b" data-goal="app_b2b" href="https://play.google.com/store/apps/details?id=ru.hh.employer.android&amp;referrer=utm_source%3Dflyer%26utm_medium%3Dqr%26utm_campaign%3Dlinks_page%26utm_content%3Dapp_b2b">
-        <span class="app-hh" aria-hidden="true">hh</span>
+        <img src="assets/hh-business-logo.png" alt="" width="44" height="44" style="flex:none;display:block">
         <span class="txt"><span class="t" data-i="appbTitle">Приложение hh бизнес</span><span class="s">App Store · Google Play</span></span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
       </a>
@@ -182,11 +190,37 @@ svg{flex:none}
 // Номер счётчика Яндекс Метрики. Пока null — статистика не собирается.
 var YM_ID = null;
 
-/* Приложение hh бизнес: на iPhone/iPad — App Store, на остальных — Google Play */
+/* Приложения: iPhone/iPad → App Store, Android → Google Play, компьютер → обе кнопки */
+var STORES = {
+  'app-b2c': { goal: 'app_b2c',
+    ios: 'https://apps.apple.com/uz/app/id502838820',
+    android: 'https://play.google.com/store/apps/details?id=ru.hh.android&referrer=utm_source%3Dflyer%26utm_medium%3Dqr%26utm_campaign%3Dlinks_page%26utm_content%3Dapp_b2c' },
+  'app-b2b': { goal: 'app_b2b',
+    ios: 'https://apps.apple.com/uz/app/id1017734199',
+    android: 'https://play.google.com/store/apps/details?id=ru.hh.employer.android&referrer=utm_source%3Dflyer%26utm_medium%3Dqr%26utm_campaign%3Dlinks_page%26utm_content%3Dapp_b2b' }
+};
 (function(){
   var ua = navigator.userAgent || '';
-  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (ios) document.getElementById('app-b2b').href = 'https://apps.apple.com/uz/app/id1017734199';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  Object.keys(STORES).forEach(function(id){
+    var a = document.getElementById(id), st = STORES[id];
+    if (!a) return;
+    if (isIOS) { a.href = st.ios; return; }
+    if (isAndroid) { a.href = st.android; return; }
+    var d = document.createElement('div');
+    d.className = a.className + ' app-desk';
+    d.appendChild(a.children[0].cloneNode(true));
+    var txt = a.querySelector('.txt').cloneNode(true);
+    txt.querySelector('.s').remove();
+    var box = document.createElement('span'); box.className = 'stores';
+    [['App Store', st.ios, '_ios'], ['Google Play', st.android, '_android']].forEach(function(x){
+      var l = document.createElement('a'); l.textContent = x[0]; l.href = x[1];
+      l.setAttribute('data-goal', st.goal + x[2]); box.appendChild(l);
+    });
+    txt.appendChild(box); d.appendChild(txt);
+    a.replaceWith(d);
+  });
 })();
 
 /* Языки */
