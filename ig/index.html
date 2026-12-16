@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>hh.uz в Instagram</title>
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font:18px system-ui,sans-serif;text-align:center}a{background:#d6001c;color:#fff;text-decoration:none;padding:16px 28px;border-radius:12px;font-weight:600}</style>
+<script>
+window.YM_ID=114993732;
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+ym(YM_ID,'init',{trackLinks:true,accurateTrackBounce:true});
+</script>
+</head><body>
+<div>Открываем Instagram…</div>
+<a id="open" href="https://www.instagram.com/headhunter_uz/">Открыть Instagram</a>
+<script>
+var web='https://www.instagram.com/headhunter_uz/';
+var ua=navigator.userAgent, btn=document.getElementById('open'), app=null;
+if(/Android/i.test(ua)){
+  app='intent://instagram.com/_u/headhunter_uz/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url='+encodeURIComponent(web)+';end';
+}else if(/iPhone|iPad|iPod/i.test(ua)){
+  app='instagram://user?username=headhunter_uz';
+}
+if(app){ btn.href=app; }
+// сначала даём Метрике записать визит, но ждём не дольше 1,5 с
+var gone=false;
+function go(){ if(gone)return; gone=true; if(app){location.href=app}else{location.replace(web)} }
+ym(YM_ID,'reachGoal','ig_banner',{},go);
+setTimeout(go,1500);
+btn.addEventListener('click',function(){ ym(YM_ID,'reachGoal','ig_banner_btn'); });
+// если приложение не открылось, кнопка ведёт в веб-версию
+if(app && !/Android/i.test(ua)){
+  setTimeout(function(){ if(!document.hidden){btn.href=web;btn.textContent='Открыть в браузере'} },4000);
+}
+</script>
+</body></html>
